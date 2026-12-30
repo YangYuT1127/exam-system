@@ -463,10 +463,6 @@
         <div class="container mx-auto">
             <div class="text-center space-y-2">
                 <p class="text-yellow-400 font-semibold text-lg">⚠️ 仅限交流学习使用，侵权必究</p>
-                <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-sm">
-                    <p>制作者：<span class="text-blue-300">杨宇彤</span></p>
-                    <p>联系方式：<span class="text-blue-300">17783398214/15337862284</span></p>
-                </div>
                 <p class="text-gray-400 text-xs mt-2">© V1.1 本地独立刷题系统 - 完全本地运行，无需网络支持</p>
             </div>
         </div>
@@ -511,10 +507,20 @@
   .yyb-ov .yyb-x{top:7px;right:10px;width:28px;height:28px}
 }
 @media (prefers-reduced-motion:reduce){.yyb-ov,.yyb-ov .yyb-stage,.yyb-entry{transition:none!important}}
-__EXTRA_CSS__
+
+.yyb-slot-nav{display:inline-flex;padding:0;margin-left:auto;flex:none}
+.yyb-slot-nav .yyb-entry{opacity:1;border:1px solid rgba(255,255,255,.6);color:#fff;
+  font-size:14px;line-height:1;padding:9px 15px;border-radius:8px;background:rgba(255,255,255,.10);
+  transition:background .25s ease,border-color .25s ease,transform .35s cubic-bezier(.16,1,.3,1)}
+.yyb-slot-nav .yyb-entry:hover{background:rgba(255,255,255,.22);border-color:#fff;transform:translateY(-1px)}
+/* 手机上导航条变成竖排，按钮改成钉在导航条右上角，不额外占一行 */
+@media (max-width:767px){nav{position:relative}
+  .yyb-slot-nav{position:absolute;right:10px;top:14px;margin:0}
+  .yyb-slot-nav .yyb-entry{padding:7px 12px;font-size:12.5px}}
+
 </style>
 
-<div class="yyb-slot __SLOT_MOD__" data-yy-placement="inline">
+<div class="yyb-slot yyb-slot-nav" data-yy-placement="inline">
   <button class="yyb-entry" data-yy-blog-open type="button">
     <span>关于作者</span>
     <svg class="yyb-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9L9 3M9 3H4.4M9 3v4.6"/></svg>
@@ -525,7 +531,7 @@ __EXTRA_CSS__
 (function(){
   if(window.__yyBlog) return; window.__yyBlog = 1;
   var BLOG = "./blog-offline.html";
-  var MOUNT = __MOUNT__;   /* {sel, mode:'append'|'after'}：把按钮搬进页面自己的位置 */
+  var MOUNT = {"sel": "nav .container", "mode": "append"};   /* {sel, mode:'append'|'after'}：把按钮搬进页面自己的位置 */
   var ov = null, lastFocus = null;
   function build(){
     ov = document.createElement('div');
