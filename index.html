@@ -513,10 +513,14 @@
   font-size:14px;line-height:1;padding:9px 15px;border-radius:8px;background:rgba(255,255,255,.10);
   transition:background .25s ease,border-color .25s ease,transform .35s cubic-bezier(.16,1,.3,1)}
 .yyb-slot-nav .yyb-entry:hover{background:rgba(255,255,255,.22);border-color:#fff;transform:translateY(-1px)}
-/* 手机上导航条变成竖排，按钮改成钉在导航条右上角，不额外占一行 */
-@media (max-width:767px){nav{position:relative}
-  .yyb-slot-nav{position:absolute;right:12px;bottom:15px;margin:0}
-  .yyb-slot-nav .yyb-entry{padding:7px 12px;font-size:12.5px}}
+.yyb-navgroup{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.yyb-navgroup .yyb-slot-nav{margin-left:0}
+/* 手机上站点自己的样式会把导航竖排、按钮拉满宽：这里让按钮组单独一行靠右，且按钮保持自适应宽度 */
+@media (max-width:767px){
+  .yyb-navgroup{align-self:flex-end;flex-direction:row!important;align-items:center;gap:6px;margin:0}
+  .yyb-navgroup button{width:auto!important}
+  .yyb-navgroup .yyb-entry{padding:7px 11px;font-size:12.5px}
+  .yyb-navgroup #backToHome{padding:6px 9px;font-size:12px}}
 
 </style>
 
@@ -532,6 +536,7 @@
   if(window.__yyBlog) return; window.__yyBlog = 1;
   var BLOG = "./blog-offline.html";
   var MOUNT = {"sel": "nav .container", "mode": "append"};   /* {sel, mode:'append'|'after'}：把按钮搬进页面自己的位置 */
+  var MOVE = ["nav #backToHome"];     /* [sel...]：把这些原有元素搬到按钮左边，和按钮并成一组 */
   var ov = null, lastFocus = null;
   function build(){
     ov = document.createElement('div');
@@ -557,6 +562,20 @@
     document.documentElement.style.overflow = '';
     try{ if(lastFocus && lastFocus.focus) lastFocus.focus(); }catch(e){}
   }
+  function group(slot){
+    var g = document.createElement('div');
+    g.className = 'yyb-navgroup';
+    slot.parentNode.insertBefore(g, slot);
+    g.appendChild(slot);
+    for(var i=0; i<MOVE.length; i++){
+      var list = document.querySelectorAll(MOVE[i]);
+      for(var j=0; j<list.length; j++){
+        var el = list[j];
+        if(g.contains(el)) continue;
+        g.insertBefore(el, slot);   /* 依次插到按钮左边，保持配置顺序 */
+      }
+    }
+  }
   function mount(){
     if(!MOUNT || !MOUNT.sel) return;
     var slot = document.querySelector('.yyb-slot');
@@ -564,6 +583,7 @@
     if(!slot || !host) return;
     if(MOUNT.mode === 'after'){ host.parentNode.insertBefore(slot, host.nextSibling); }
     else { host.appendChild(slot); }
+    if(MOVE && MOVE.length){ group(slot); }
   }
   if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', mount); }
   else { mount(); }
